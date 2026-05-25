@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民宿きくのや｜石川県かほく市・創業120年余の泊まれる老舗料亭</title>
+<meta name="description" content="創業120年余、石川県かほく市の民宿きくのや。日本海でとれた新鮮な魚貝類と名物の釜飯をご堪能ください。お部屋から日本海が一望。家庭的な雰囲気で真心のおもてなし。">
+<meta name="keywords" content="石川県,かほく市,民宿,宿泊,釜飯,日本海,海の幸,料亭">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   民宿きくのや｜全ページ統合スタイル
+   参考：やまじゅう(yama-10.com)のレイアウト構造
+   白ベース・ダークグレー・和の金茶アクセント
+   ===================================================== */
+
+:root {
+  --white:    #ffffff;
+  --paper:    #f8f7f4;
+  --ink:      #2c2c2f;
+  --ink-mid:  #4a4a50;
+  --gray:     #8c8c92;
+  --line:     #e0ddd8;
+  --gold:     #a07840;
+  --gold-lt:  #c9a86c;
+  --navy:     #1a2a3a;
+
+  --serif: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  --sans:  "Noto Sans JP", "Hiragino Sans", sans-serif;
+
+  --sidebar-w: 240px;
+  --header-h:  90px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+p { margin-bottom: 0.9em; }
+p:last-child { margin-bottom: 0; }
+
+/* ===== HEADER ===== */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+.site-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.logo-ja {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.12em;
+}
+.logo-en {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold-lt);
+  margin-top: 2px;
+}
+.logo-tel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--white);
+}
+.logo-tel-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold-lt);
+  margin-bottom: 2px;
+}
+.logo-tel-num {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.logo-tel-hours {
+  font-size: 10px;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.08em;
+}
+
+/* ===== GLOBAL NAV (横並びタブ) ===== */
+#global-nav {
+  background: var(--ink);
+  border-bottom: 1px solid #444;
+}
+.gnav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.gnav-inner a {
+  display: block;
+  padding: 11px 18px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.88);
+  letter-spacing: 0.04em;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.gnav-inner a:first-child { border-left: 1px solid rgba(255,255,255,0.1); }
+.gnav-inner a:hover,
+.gnav-inner a.active {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* モバイルナビトグル */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 2px solid rgba(255,255,255,0.5);
+  color: var(--white);
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+}
+
+/* ===== LAYOUT: 2カラム（コンテンツ＋サイドバー） ===== */
+#layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: 1fr var(--sidebar-w);
+  gap: 30px;
+  align-items: start;
+}
+
+/* ===== MAIN CONTENT ===== */
+#main-content {
+  min-width: 0;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  font-size: 13px;
+}
+.sidebar-section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
+  padding: 18px;
+}
+.sidebar-section h3 {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+}
+.sidebar-section p,
+.sidebar-section li {
+  line-height: 1.7;
+  color: var(--ink-mid);
+  margin-bottom: 4px;
+}
+.sidebar-section a {
+  color: var(--gold);
+}
+.sidebar-tel {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.sidebar-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 11px;
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--gold); cursor: pointer; }
+.breadcrumb span { color: var(--gray); }
+
+/* ===== PAGE TITLE ===== */
+.page-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--gold);
+  margin-bottom: 28px;
+  letter-spacing: 0.06em;
+}
+
+/* ===== SECTION HEADING ===== */
+.sec-h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--paper);
+  border-left: 5px solid var(--gold);
+  padding: 10px 16px;
+  margin: 28px 0 16px;
+  letter-spacing: 0.04em;
+}
+.sec-h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin: 22px 0 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ===== NOTICE BOX ===== */
+.notice-box {
+  background: #fff9f0;
+  border: 1px solid var(--gold-lt);
+  border-left: 5px solid var(--gold);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.notice-box strong { color: var(--gold); }
+
+/* ===== TABLE ===== */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 13px;
+}
+.price-table th {
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: 1px solid #2a3a4a;
+}
+.price-table td {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.price-table tr:nth-child(even) td { background: var(--paper); }
+.price-table tr:hover td { background: #f0edea; }
+.price-strong { font-weight: 700; color: var(--gold); font-size: 15px; }
+.note-text {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 4px;
+  line-height: 1.7;
+}
+
+/* ===== FEATURE CARDS (トップ用) ===== */
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+.feature-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 22px 18px;
+  text-align: center;
+}
+.feature-card .num {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--gold);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.feature-card h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+.feature-card p { font-size: 13px; color: var(--ink-mid); margin: 0; }
+
+/* ===== HERO (トップページ) ===== */
+.hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--navy) 0%, #2a3a2a 100%);
+  color: var(--white);
+  padding: 70px 50px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(160,120,64,0.25) 0%, transparent 65%),
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 80px);
+}
+.hero-text { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: var(--gold-lt);
+  margin-bottom: 14px;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+}
+.hero-lead {
+  font-size: 15px;
+  color: rgba(255,255,255,0.88);
+  line-height: 2;
+  margin-bottom: 28px;
+}
+.hero-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  padding: 12px 32px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  font-family: var(--serif);
+  transition: background 0.2s;
+}
+.hero-btn:hover { background: var(--gold-lt); }
+
+/* ===== MENU ITEM ===== */
+.menu-item {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.menu-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.menu-item-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+}
+.menu-item-price {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.menu-item-desc { font-size: 13px; color: var(--ink-mid); }
+
+/* ===== KAMAESHI (釜飯フレーバーグリッド) ===== */
+.kamaeshi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.kamaeshi-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-align: center;
+  padding: 14px 8px;
+  font-size: 13px;
+}
+.kamaeshi-item .icon { font-size: 24px; margin-bottom: 4px; }
+.kamaeshi-item .name { font-family: var(--serif); font-weight: 600; }
+
+/* ===== FAQ ===== */
+.faq-item {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+}
+.faq-q {
+  background: var(--paper);
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+}
+.faq-q::before {
+  content: "Q";
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+.faq-a {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.8;
+}
+.faq-a::before {
+  content: "A";
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+/* ===== ACCESS MAP ===== */
+.map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/7;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+}
+.map-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ===== SIGHTSEEING SPOTS ===== */
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.spot-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.spot-card h4 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+.spot-card .dist {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.spot-card p { font-size: 13px; color: var(--ink-mid); margin: 0; }
+
+/* ===== ENGLISH PAGE ===== */
+.en-section { margin-bottom: 28px; }
+.en-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+/* ===== HOUJI (法事) ===== */
+.houji-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.houji-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 20px 16px;
+  text-align: center;
+}
+.houji-card h4 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.houji-card .price {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.houji-card p { font-size: 12px; color: var(--ink-mid); margin-top: 6px; }
+
+/* ===== FOOTER ===== */
+#site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.8);
+  padding: 36px 20px;
+  margin-top: 40px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+.footer-col h4 {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--white);
+  border-bottom: 1px solid rgba(160,120,64,0.5);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+}
+.footer-col p, .footer-col li {
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.7);
+}
+.footer-tel-f {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+.footer-copy {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.12em;
+}
+
+/* ===== PAGE TOP BUTTON ===== */
+#page-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--gold);
+  color: var(--white);
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 300;
+}
+#page-top.visible { opacity: 1; pointer-events: auto; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 200px; }
+  .feature-cards { grid-template-columns: repeat(2, 1fr); }
+  .kamaeshi-grid { grid-template-columns: repeat(3, 1fr); }
+  .houji-cards { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 28px; }
+}
+
+@media (max-width: 700px) {
+  :root { --header-h: 70px; }
+
+  .header-inner { padding: 0 16px; }
+  .logo-ja { font-size: 18px; }
+  .logo-tel-num { font-size: 17px; }
+  .logo-tel-label, .logo-tel-hours { display: none; }
+
+  .gnav-inner { display: none; flex-direction: column; }
+  .gnav-inner.open { display: flex; }
+  .gnav-inner a { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 13px 16px; }
+  .nav-toggle { display: block; }
+
+  #layout { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
+  #sidebar { order: 2; }
+
+  .hero-banner { padding: 40px 24px; min-height: 240px; }
+  .hero-title { font-size: 22px; }
+  .hero-lead { font-size: 13px; }
+
+  .feature-cards { grid-template-columns: 1fr; }
+  .kamaeshi-grid { grid-template-columns: repeat(2, 1fr); }
+  .spot-grid { grid-template-columns: 1fr; }
+  .houji-cards { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+
+  .price-table { font-size: 12px; }
+  .price-table th, .price-table td { padding: 7px 10px; }
+
+  #page-top { bottom: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="#" onclick="showPage('home');return false;">
+      <span class="logo-ja">民宿 きくのや</span>
+      <span class="logo-en">MINSHUKU KIKUNOYA — KAHOKU, ISHIKAWA</span>
+    </a>
+    <div class="logo-tel">
+      <span class="logo-tel-label">ご予約・お問い合わせ</span>
+      <a href="tel:0762831678" class="logo-tel-num">076-283-1678</a>
+      <span class="logo-tel-hours">受付時間 9:00〜20:00</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== GLOBAL NAV ===== -->
+<nav id="global-nav">
+  <button class="nav-toggle" id="navToggle" onclick="toggleNav()">☰ メニュー</button>
+  <div class="gnav-inner" id="gnavInner">
+    <a href="#" onclick="showPage('home');return false;" id="tab-home">ホーム</a>
+    <a href="#" onclick="showPage('stay');return false;" id="tab-stay">ご宿泊</a>
+    <a href="#" onclick="showPage('ryori');return false;" id="tab-ryori">お料理</a>
+    <a href="#" onclick="showPage('teishoku');return false;" id="tab-teishoku">定食</a>
+    <a href="#" onclick="showPage('houji');return false;" id="tab-houji">法事料理</a>
+    <a href="#" onclick="showPage('facilities');return false;" id="tab-facilities">施設案内</a>
+    <a href="#" onclick="showPage('access');return false;" id="tab-access">交通アクセス</a>
+    <a href="#" onclick="showPage('sightseeing');return false;" id="tab-sightseeing">観光案内</a>
+    <a href="#" onclick="showPage('qanda');return false;" id="tab-qanda">Q&amp;A</a>
+    <a href="#" onclick="showPage('english');return false;" id="tab-english">TO OUR CUSTOMERS</a>
+  </div>
+</nav>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div id="layout">
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- ========== HOME ========== -->
+    <div id="page-home" class="page-section">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">KAHOKU, ISHIKAWA — EST. OVER 120 YEARS</p>
+          <h1 class="hero-title">日本海を望む<br>泊まれる老舗料亭</h1>
+          <p class="hero-lead">
+            石川県かほく市外日角。<br>
+            日本海でとれた新鮮な魚貝類と名物の釜飯を、<br>
+            家庭的な真心のおもてなしでご提供します。
+          </p>
+          <a href="#" onclick="showPage('stay');return false;" class="hero-btn">ご宿泊プランを見る</a>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>ご予約・お問い合わせはお電話にてお願いいたします。</strong><br>
+        Tel. <strong>076-283-1678</strong>　受付時間 9:00〜20:00<br>
+        ランチ営業 11:00〜14:00（L.O.）　定休日：不定休<br>
+        ※ご来店の際は事前にご予約をおすすめします。
+      </div>
+
+      <h2 class="sec-h2">民宿きくのやの3つのこだわり</h2>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="num">01</div>
+          <h3>日本海を一望</h3>
+          <p>お部屋の窓いっぱいに広がる海の景色。四季折々の日本海を楽しめます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="num">02</div>
+          <h3>新鮮な海の幸</h3>
+          <p>その日の朝に届く日本海の魚貝類を、料亭仕込みの技でご提供します。</p>
+        </div>
+        <div class="feature-card">
+          <div class="num">03</div>
+          <h3>名物の釜飯</h3>
+          <p>新潟県産コシヒカリを使用。注文を受けてから炊き上げる自慢の一品。</p>
+        </div>
+      </div>
+
+      <h2 class="sec-h2">ご宿泊・お食事プランのご案内</h2>
+      <table class="price-table">
+        <tr>
+          <th>プラン</th>
+          <th>料金（税込）</th>
+          <th>備考</th>
+        </tr>
+        <tr>
+          <td>1泊2食付プラン</td>
+          <td class="price-strong">¥5,250〜</td>
+          <td>ビジネス・観光どちらにも</td>
+        </tr>
+        <tr>
+          <td>釜飯ランチ（松花堂弁当6品付き）</td>
+          <td class="price-strong">¥1,650</td>
+          <td>要予約 11:00〜14:00</td>
+        </tr>
+        <tr>
+          <td>釜飯セットA（漬物・味噌汁付き）</td>
+          <td class="price-strong">¥880</td>
+          <td>テイクアウト・配達可</td>
+        </tr>
+      </table>
+      <p class="note-text">※詳しくは各ページをご覧ください。価格は変動する場合があります。</p>
+
+      <h2 class="sec-h2">アクセス</h2>
+      <p>〒929-1176　石川県かほく市外日角1-4<br>
+      JR七尾線 宇野気駅より車で約5分｜北陸自動車道 金沢東ICより約15分｜のと里山海道 白尾ICより約5分</p>
+    </div>
+
+    <!-- ========== STAY ========== -->
+    <div id="page-stay" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>ご宿泊</span></div>
+      <h1 class="page-title">ご宿泊</h1>
+
+      <div class="notice-box">
+        チェックイン 15:00〜20:00　チェックアウト 〜10:00<br>
+        ※時間外をご希望の方は事前にご相談ください。
+      </div>
+
+      <h2 class="sec-h2">春〜秋のおすすめ会席プラン（4月〜10月）</h2>
+
+      <h3 class="sec-h3">会席コース（1泊2食付）</h3>
+      <table class="price-table">
+        <tr>
+          <th>コース名</th>
+          <th>1泊2食</th>
+          <th>主な内容</th>
+        </tr>
+        <tr>
+          <td>上コース</td>
+          <td class="price-strong">¥9,500</td>
+          <td>お造り盛合せ・焼魚・エビフライ・煮物・茶碗蒸し 他</td>
+        </tr>
+        <tr>
+          <td>特上コース</td>
+          <td class="price-strong">¥12,500</td>
+          <td>お造り・のど黒姿焼き・アワビバター焼き・寿司3貫 他</td>
+        </tr>
+        <tr>
+          <td>特選コース</td>
+          <td class="price-strong">¥14,500</td>
+          <td>特上コース＋和牛サーロインステーキ</td>
+        </tr>
+        <tr>
+          <td>おまかせコース</td>
+          <td class="price-strong">¥11,000</td>
+          <td>旬の食材を11〜12品。内容はご相談ください。</td>
+        </tr>
+      </table>
+
+      <h2 class="sec-h2">冬のカニ会席（11月〜3月）</h2>
+      <div class="notice-box">
+        石川県の地物ズワイガニ（加能ガニ）解禁時期：11月7日〜3月20日<br>
+        香箱ガニ（メス）：11月7日〜12月末
+      </div>
+      <table class="price-table">
+        <tr>
+          <th>コース名</th>
+          <th>1泊2食</th>
+          <th>主な内容</th>
+        </tr>
+        <tr>
+          <td>カニ鍋会席・上</td>
+          <td class="price-strong">¥16,000</td>
+          <td rowspan="3">茹でズワイガニ1パイ・お造り・ブリ焼・カニ鍋（雑炊付）他</td>
+        </tr>
+        <tr>
+          <td>カニ鍋会席・特上</td>
+          <td class="price-strong">¥21,000</td>
+        </tr>
+        <tr>
+          <td>カニ鍋会席・特選</td>
+          <td class="price-strong">¥26,000</td>
+        </tr>
+        <tr>
+          <td>カニ鍋ミニ会席</td>
+          <td class="price-strong">¥11,500</td>
+          <td>お造り・エビフライ・カニ鍋（雑炊セット付）他（1月〜3月）</td>
+        </tr>
+      </table>
+
+      <h2 class="sec-h2">ビジネスプラン</h2>
+      <table class="price-table">
+        <tr>
+          <th>プラン</th>
+          <th>料金（税込）</th>
+        </tr>
+        <tr>
+          <td>素泊まり</td>
+          <td class="price-strong">¥5,250〜</td>
+        </tr>
+        <tr>
+          <td>1泊朝食付き</td>
+          <td class="price-strong">お問い合わせ</td>
+        </tr>
+        <tr>
+          <td>1泊2食付き</td>
+          <td class="price-strong">お問い合わせ</td>
+        </tr>
+      </table>
+      <p class="note-text">※2名様以上から承ります。入荷状況によりメニューが変わる場合があります。<br>※ご予約はお電話にてお願いします。</p>
+    </div>
+
+    <!-- ========== RYORI ========== -->
+    <div id="page-ryori" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>お料理</span></div>
+      <h1 class="page-title">お料理</h1>
+
+      <p>民宿きくのやの自慢は、日本海の新鮮な魚貝類をふんだんに使った料理と、注文を受けてから炊き上げる名物の釜飯です。新潟県産コシヒカリを100%使用しています。</p>
+
+      <h2 class="sec-h2">名物 選べる釜飯</h2>
+      <p>釜飯は8種類のフレーバーから、お好みでお選びいただけます。</p>
+      <div class="kamaeshi-grid">
+        <div class="kamaeshi-item"><div class="icon">🍣</div><div class="name">鮭</div></div>
+        <div class="kamaeshi-item"><div class="icon">🍄</div><div class="name">きのこ</div></div>
+        <div class="kamaeshi-item"><div class="icon">🍄</div><div class="name">舞茸</div></div>
+        <div class="kamaeshi-item"><div class="icon">🐚</div><div class="name">あさり</div></div>
+        <div class="kamaeshi-item"><div class="icon">🐔</div><div class="name">鶏</div></div>
+        <div class="kamaeshi-item"><div class="icon">🦪</div><div class="name">牡蛎</div></div>
+        <div class="kamaeshi-item"><div class="icon">🦐</div><div class="name">えび</div></div>
+        <div class="kamaeshi-item"><div class="icon">🌿</div><div class="name">季節もの</div></div>
+      </div>
+      <p class="note-text">※季節の釜めしは仕入れ状況により変わります。</p>
+
+      <h2 class="sec-h2">日帰り・お食事プラン</h2>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">釜飯ランチ（選べる釜飯＋松花堂弁当6品）</span>
+          <span class="menu-item-price">¥1,650</span>
+        </div>
+        <p class="menu-item-desc">人気の釜飯に、彩り豊かな松花堂弁当6品がセット。要予約。11:00〜14:00</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">釜飯セットA（釜飯・漬物・味噌汁）</span>
+          <span class="menu-item-price">¥880</span>
+        </div>
+        <p class="menu-item-desc">釜飯をシンプルに。テイクアウト・配達も承ります。配達料：1,500円以上無料</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">海鮮会席（日帰り）</span>
+          <span class="menu-item-price">お問い合わせ</span>
+        </div>
+        <p class="menu-item-desc">日本海の新鮮な魚貝類を使ったコース料理。内容・料金はご相談ください。</p>
+      </div>
+
+      <h2 class="sec-h2">仕出し・お弁当</h2>
+      <p>ご法要・お祝い・各種宴会の仕出し料理・お弁当を承ります。ご予算に応じてお気軽にご相談ください。</p>
+      <div class="notice-box">
+        <strong>配達範囲・配達料金について</strong><br>
+        1,500円以上のご注文で配達料無料。1,500円未満の場合216円の配達料が発生します。<br>
+        配達範囲はお電話にてご確認ください。
+      </div>
+    </div>
+
+    <!-- ========== TEISHOKU ========== -->
+    <div id="page-teishoku" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>定食</span></div>
+      <h1 class="page-title">定食</h1>
+
+      <div class="notice-box">
+        ランチ営業時間：11:00〜14:00（L.O.）<br>
+        ※ご来店の際は事前にご予約をおすすめします。<br>
+        ※定休日：不定休
+      </div>
+
+      <h2 class="sec-h2">ランチ定食メニュー</h2>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">釜飯ランチ定食（選べる釜飯＋松花堂弁当6品）</span>
+          <span class="menu-item-price">¥1,650</span>
+        </div>
+        <p class="menu-item-desc">選べる釜飯8種類に、おかず6品の松花堂弁当が付いた人気No.1定食。</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">釜飯セット A（釜飯・漬物・味噌汁）</span>
+          <span class="menu-item-price">¥880</span>
+        </div>
+        <p class="menu-item-desc">シンプルな釜飯セット。お持ち帰りもOK。</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">海鮮定食</span>
+          <span class="menu-item-price">お問い合わせ</span>
+        </div>
+        <p class="menu-item-desc">その日の仕入れ状況により内容が変わります。詳しくはお電話にてご確認ください。</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-row">
+          <span class="menu-item-name">季節の魚定食</span>
+          <span class="menu-item-price">お問い合わせ</span>
+        </div>
+        <p class="menu-item-desc">日本海産の旬の魚を使った定食。内容は季節により変わります。</p>
+      </div>
+
+      <h2 class="sec-h2">釜飯フレーバー一覧</h2>
+      <p>鮭・きのこ・舞茸・あさり・鶏・牡蛎・えび・季節もの（たこと針生姜 等）の8種類から選べます。</p>
+      <p class="note-text">※季節のフレーバーは仕入れにより変動します。<br>※メニューの価格・内容は変更になる場合があります。確定情報はお電話にてご確認ください。</p>
+    </div>
+
+    <!-- ========== HOUJI ========== -->
+    <div id="page-houji" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>法事料理</span></div>
+      <h1 class="page-title">法事料理・宴会</h1>
+
+      <p>民宿きくのやでは、法事・法要・お祝いの席の仕出し料理・宴会料理を承っております。ご予算・人数・ご要望に合わせてご相談ください。</p>
+
+      <h2 class="sec-h2">法事・法要料理</h2>
+      <div class="houji-cards">
+        <div class="houji-card">
+          <h4>松花堂弁当コース</h4>
+          <div class="price">お問い合わせ</div>
+          <p>お弁当形式で提供。持ち運びにも便利。</p>
+        </div>
+        <div class="houji-card">
+          <h4>会席料理コース</h4>
+          <div class="price">お問い合わせ</div>
+          <p>旬の食材を使った正式な会席形式。</p>
+        </div>
+        <div class="houji-card">
+          <h4>仕出し・出前</h4>
+          <div class="price">お問い合わせ</div>
+          <p>ご自宅・ご会場への配達も承ります。</p>
+        </div>
+      </div>
+
+      <h2 class="sec-h2">各種宴会</h2>
+      <p>忘年会・新年会・各種お祝いの宴会に対応します。お気軽にご相談ください。</p>
+      <div class="notice-box">
+        <strong>ご予約・お問い合わせ</strong><br>
+        法事料理・仕出しのご注文は、お電話にてお気軽にご相談ください。<br>
+        Tel. <strong>076-283-1678</strong>　受付 9:00〜20:00<br>
+        ※ご予算・人数・ご希望の料理内容をお伝えください。
+      </div>
+
+      <h2 class="sec-h2">石川県飲食店応援食事券について</h2>
+      <p>当店は石川県の飲食店応援食事券対象店舗です。ご来店の際にご利用いただけます。</p>
+    </div>
+
+    <!-- ========== FACILITIES ========== -->
+    <div id="page-facilities" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>施設案内</span></div>
+      <h1 class="page-title">施設案内</h1>
+
+      <h2 class="sec-h2">お部屋</h2>
+      <p>日本海を一望できる和室のお部屋をご用意しております。窓から広がる海の景色とともに、旅の疲れをゆっくりとお癒しください。家庭的な雰囲気でのんびりとお過ごしいただけます。</p>
+
+      <h2 class="sec-h2">お食事処</h2>
+      <p>靴を脱いで上がっていただく、落ち着いた和室のお食事処。一番奥のお部屋で、ゆっくりとお食事をお楽しみいただけます。ランチ時は3〜4組を上限として受け付けております。</p>
+
+      <h2 class="sec-h2">浴室</h2>
+      <p>旅の疲れを癒す、清潔な浴室をご用意しております。ゆっくりとくつろいでください。</p>
+
+      <h2 class="sec-h2">駐車場</h2>
+      <p>店舗前に数台分の駐車スペースをご用意しております。その他の場所にも駐車可能なスペースがあります。</p>
+
+      <h2 class="sec-h2">施設情報</h2>
+      <table class="price-table">
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>駐車場</td><td>あり（店舗前に数台）</td></tr>
+        <tr><td>インターネット</td><td>利用可</td></tr>
+        <tr><td>お支払い</td><td>現金・PayPay</td></tr>
+        <tr><td>チェックイン</td><td>15:00〜20:00</td></tr>
+        <tr><td>チェックアウト</td><td>〜10:00</td></tr>
+        <tr><td>定員</td><td>詳しくはお電話にてご確認ください</td></tr>
+      </table>
+    </div>
+
+    <!-- ========== ACCESS ========== -->
+    <div id="page-access" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>交通アクセス</span></div>
+      <h1 class="page-title">交通アクセス</h1>
+
+      <div class="notice-box">
+        <strong>〒929-1176　石川県かほく市外日角1-4</strong><br>
+        Tel. 076-283-1678
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3235.6!2d136.7109!3d36.6697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff9d3c2b2f5f%3A0x1!2z5Lmd5bed5YyW5a6_55yL6YOh5biC5aSW5pel6Lev77yR4oiS77yU!5e0!3m2!1sja!2sjp!4v1"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <h2 class="sec-h2">電車でお越しの場合</h2>
+      <table class="price-table">
+        <tr>
+          <th>出発地</th>
+          <th>アクセス方法</th>
+        </tr>
+        <tr>
+          <td>大阪から</td>
+          <td>大阪（サンダーバード）→ 金沢（JR七尾線）→ 宇野気駅（タクシー）→ きくのや</td>
+        </tr>
+        <tr>
+          <td>名古屋から</td>
+          <td>名古屋（しらさぎ）→ 金沢（JR七尾線）→ 宇野気駅（タクシー）→ きくのや</td>
+        </tr>
+        <tr>
+          <td>東京・長野から</td>
+          <td>東京・長野（北陸新幹線）→ 金沢（JR七尾線）→ 宇野気駅（タクシー）→ きくのや</td>
+        </tr>
+      </table>
+      <p class="note-text">金沢駅よりJR七尾線（IRいしかわ鉄道）で約25分→宇野気駅よりタクシーで約5分</p>
+
+      <h2 class="sec-h2">お車でお越しの場合</h2>
+      <table class="price-table">
+        <tr><th>インターチェンジ</th><th>所要時間の目安</th></tr>
+        <tr><td>北陸自動車道 金沢東I.C</td><td>約15分</td></tr>
+        <tr><td>のと里山海道 白尾I.C</td><td>約5分</td></tr>
+      </table>
+      <p class="note-text">※駐車場あり（店舗前に数台）</p>
+
+      <h2 class="sec-h2">地図・詳細</h2>
+      <p>国道159号線沿いにございます。白尾ICを降りて159号線を羽咋・七尾方面へお進みください。</p>
+    </div>
+
+    <!-- ========== SIGHTSEEING ========== -->
+    <div id="page-sightseeing" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>観光案内</span></div>
+      <h1 class="page-title">観光案内</h1>
+
+      <p>かほく市・石川県には魅力的な観光スポットが数多くあります。民宿きくのやを拠点に、能登・金沢観光をお楽しみください。</p>
+
+      <h2 class="sec-h2">かほく市・近隣の観光スポット</h2>
+      <div class="spot-grid">
+        <div class="spot-card">
+          <h4>西田幾多郎記念哲学館</h4>
+          <div class="dist">かほく市内</div>
+          <p>哲学者・西田幾多郎の生誕地に建つ記念館。安藤忠雄設計の建築も見どころ。</p>
+        </div>
+        <div class="spot-card">
+          <h4>うみっこらんど七塚</h4>
+          <div class="dist">かほく市内</div>
+          <p>日本海を望む海浜公園。家族連れに人気のレジャースポット。</p>
+        </div>
+        <div class="spot-card">
+          <h4>金沢21世紀美術館</h4>
+          <div class="dist">金沢市（車約30分）</div>
+          <p>現代アートの美術館。「タレルの部屋」など話題のスポット多数。</p>
+        </div>
+        <div class="spot-card">
+          <h4>兼六園</h4>
+          <div class="dist">金沢市（車約30分）</div>
+          <p>日本三名園のひとつ。四季折々の美しい庭園をお楽しみください。</p>
+        </div>
+        <div class="spot-card">
+          <h4>能登半島国定公園</h4>
+          <div class="dist">能登方面（車約60分〜）</div>
+          <p>輪島の朝市・千枚田・和倉温泉など、能登の魅力が詰まったエリア。</p>
+        </div>
+        <div class="spot-card">
+          <h4>ゴルフ場（能登・金沢CC）</h4>
+          <div class="dist">近隣</div>
+          <p>能登カントリークラブ・金沢カントリークラブなど、ゴルフの拠点にも最適。</p>
+        </div>
+      </div>
+
+      <h2 class="sec-h2">かほく市の季節のイベント</h2>
+      <table class="price-table">
+        <tr><th>時期</th><th>イベント・味覚</th></tr>
+        <tr><td>11月〜3月</td><td>カニ解禁（加能ガニ・香箱ガニ）</td></tr>
+        <tr><td>冬</td><td>ぶり・のど黒など冬の魚介類</td></tr>
+        <tr><td>春〜秋</td><td>アワビ・エビ・旬のお造り</td></tr>
+        <tr><td>夏</td><td>あさり・たこなど夏の海の幸</td></tr>
+      </table>
+    </div>
+
+    <!-- ========== Q&A ========== -->
+    <div id="page-qanda" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">ホーム</a><span>›</span><span>Q&amp;A</span></div>
+      <h1 class="page-title">よくあるご質問</h1>
+
+      <div class="faq-item">
+        <div class="faq-q">ご予約はどのようにすればよいですか？</div>
+        <div class="faq-a">お電話（076-283-1678）にてお受けしております。受付時間は9:00〜20:00です。週末は早めに満席になることがありますので、お早めにご連絡ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">釜飯は何種類ありますか？</div>
+        <div class="faq-a">鮭・きのこ・舞茸・あさり・鶏・牡蛎・えびの7種類に加え、季節限定の釜飯（たこと針生姜 等）を合わせて8種類からお選びいただけます。季節のフレーバーは仕入れにより変動します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">一人での宿泊は可能ですか？</div>
+        <div class="faq-a">一名様のご宿泊も歓迎しております。ビジネス・観光・ご出張など、お気軽にお問い合わせください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">駐車場はありますか？</div>
+        <div class="faq-a">店舗前に数台分の無料駐車スペースをご用意しています。また周辺にも駐車可能な場所があります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">お支払い方法は何が使えますか？</div>
+        <div class="faq-a">現金およびPayPayでのお支払いが可能です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">テイクアウト・配達はできますか？</div>
+        <div class="faq-a">はい、釜飯のテイクアウトや配達を承っております。1,500円以上のご注文で配達料無料です。配達範囲はお電話にてご確認ください。事前のご予約をお願いします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">法事・仕出し料理の注文はできますか？</div>
+        <div class="faq-a">法事・法要・お祝いの仕出し料理・お弁当を承っております。ご予算・人数・ご希望の内容をお電話にてご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">チェックイン・チェックアウトの時間は？</div>
+        <div class="faq-a">チェックインは15:00〜20:00、チェックアウトは10:00までとなっております。時間外をご希望の場合は事前にご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">近くに電車の駅はありますか？</div>
+        <div class="faq-a">JR七尾線・宇野気駅より車で約5分です。タクシーをご利用ください。金沢駅からは七尾線で約25分です。</div>
+      </div>
+    </div>
+
+    <!-- ========== ENGLISH ========== -->
+    <div id="page-english" class="page-section" style="display:none">
+      <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>›</span><span>TO OUR CUSTOMERS</span></div>
+      <h1 class="page-title">TO OUR CUSTOMERS</h1>
+
+      <div class="en-section">
+        <h3>Welcome to Minshuku Kikunoya</h3>
+        <p>Minshuku Kikunoya is a traditional Japanese guesthouse (minshuku) located in Kahoku City, Ishikawa Prefecture, with over 120 years of history. We offer fresh seafood from the Sea of Japan and our signature <em>kamameshi</em> (rice cooked in an iron pot), in a warm, homey atmosphere.</p>
+        <p>Guests can enjoy a beautiful view of the Sea of Japan from their rooms.</p>
+      </div>
+
+      <div class="en-section">
+        <h3>Access</h3>
+        <p>Address: 1-4 Tonotsunokaku, Kahoku City, Ishikawa Prefecture 〒929-1176<br>
+        Tel: 076-283-1678</p>
+        <table class="price-table">
+          <tr><th>From</th><th>How to get here</th></tr>
+          <tr><td>From Kanazawa Station</td><td>JR Nanao Line → Unoki Station (about 25 min) → Taxi (about 5 min)</td></tr>
+          <tr><td>By Car (Expressway)</td><td>Kanazawa-Higashi I.C → about 15 min</td></tr>
+          <tr><td>By Car (Noto Satoyama Kaido)</td><td>Shiroo I.C → about 5 min</td></tr>
+        </table>
+      </div>
+
+      <div class="en-section">
+        <h3>Accommodation</h3>
+        <p>Check-in: 15:00–20:00 / Check-out: by 10:00<br>
+        We offer accommodation plans with 2 meals (breakfast and dinner).</p>
+      </div>
+
+      <div class="en-section">
+        <h3>Dining</h3>
+        <p>Our specialty is <strong>kamameshi</strong> (rice cooked in a traditional iron pot), available in 8 flavors including salmon, mushroom, clam, shrimp, oyster, and seasonal varieties.</p>
+        <p>Lunch is served from 11:00 to 14:00 (last order). Reservations are recommended.</p>
+      </div>
+
+      <div class="en-section">
+        <h3>Contact &amp; Reservations</h3>
+        <p>Please call us to make a reservation. We may not be able to answer in English, but we will do our best to assist you.</p>
+        <p><strong>Tel: 076-283-1678</strong><br>
+        Hours: 9:00–20:00<br>
+        Payment: Cash / PayPay</p>
+      </div>
+    </div>
+
+  </main><!-- /main-content -->
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="sidebar">
+    <div class="sidebar-section">
+      <h3>ご予約・お問い合わせ</h3>
+      <div class="sidebar-tel">076-283-1678</div>
+      <p>受付時間 9:00〜20:00<br>定休日：不定休</p>
+    </div>
+    <div class="sidebar-section">
+      <h3>営業時間</h3>
+      <p><strong>ランチ</strong><br>11:00〜14:00（L.O.）</p>
+      <p><strong>宿泊チェックイン</strong><br>15:00〜20:00</p>
+      <p><strong>チェックアウト</strong><br>〜10:00</p>
+    </div>
+    <div class="sidebar-section">
+      <h3>アクセス</h3>
+      <p>〒929-1176<br>石川県かほく市<br>外日角1-4</p>
+      <p>JR宇野気駅より<br>車で約5分</p>
+      <p>白尾ICより約5分</p>
+    </div>
+    <div class="sidebar-section">
+      <h3>お支払い</h3>
+      <p>現金<br>PayPay</p>
+    </div>
+    <div class="sidebar-section">
+      <h3>サイトマップ</h3>
+      <ul>
+        <li><a href="#" onclick="showPage('home');return false;">ホーム</a></li>
+        <li><a href="#" onclick="showPage('stay');return false;">ご宿泊</a></li>
+        <li><a href="#" onclick="showPage('ryori');return false;">お料理</a></li>
+        <li><a href="#" onclick="showPage('teishoku');return false;">定食</a></li>
+        <li><a href="#" onclick="showPage('houji');return false;">法事料理</a></li>
+        <li><a href="#" onclick="showPage('facilities');return false;">施設案内</a></li>
+        <li><a href="#" onclick="showPage('access');return false;">交通アクセス</a></li>
+        <li><a href="#" onclick="showPage('sightseeing');return false;">観光案内</a></li>
+        <li><a href="#" onclick="showPage('qanda');return false;">Q&amp;A</a></li>
+        <li><a href="#" onclick="showPage('english');return false;">TO OUR CUSTOMERS</a></li>
+      </ul>
+    </div>
+  </aside>
+
+</div><!-- /layout -->
+
+<!-- ===== FOOTER ===== -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>民宿 きくのや</h4>
+      <p>創業120年余、石川県かほく市の<br>泊まれる老舗料亭。<br>日本海の新鮮な魚貝類と<br>名物の釜飯でおもてなし。</p>
+    </div>
+    <div class="footer-col">
+      <h4>店舗情報</h4>
+      <p>〒929-1176<br>石川県かほく市外日角1-4<br>Tel: <span class="footer-tel-f">076-283-1678</span><br>受付 9:00〜20:00<br>ランチ 11:00〜14:00（L.O.）</p>
+    </div>
+    <div class="footer-col">
+      <h4>アクセス</h4>
+      <p>JR七尾線 宇野気駅より車で約5分<br>北陸自動車道 金沢東ICより約15分<br>のと里山海道 白尾ICより約5分</p>
+      <p style="margin-top:8px">お支払い：現金・PayPay</p>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 民宿きくのや MINSHUKU KIKUNOYA — 石川県かほく市外日角1-4
+  </div>
+</footer>
+
+<!-- PAGE TOP -->
+<div id="page-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</div>
+
+<script>
+// ===== ページ切り替え =====
+function showPage(id) {
+  // 全ページ非表示
+  document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+  // 指定ページ表示
+  document.getElementById('page-' + id).style.display = 'block';
+  // タブのアクティブ状態
+  document.querySelectorAll('.gnav-inner a').forEach(a => a.classList.remove('active'));
+  const tab = document.getElementById('tab-' + id);
+  if (tab) tab.classList.add('active');
+  // スクロールトップ
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // モバイルナビを閉じる
+  document.getElementById('gnavInner').classList.remove('open');
+}
+
+// ===== ナビトグル =====
+function toggleNav() {
+  document.getElementById('gnavInner').classList.toggle('open');
+}
+
+// ===== PAGE TOP ボタン =====
+const pageTop = document.getElementById('page-top');
+window.addEventListener('scroll', () => {
+  pageTop.classList.toggle('visible', window.scrollY > 300);
+});
+
+// ===== 初期表示 =====
+showPage('home');
+
+// ===== パスワード認証 =====
+const CORRECT_PASSWORD = 'kikunoya2025';
+
+function checkPassword() {
+  const input = document.getElementById('pw-input').value;
+  if (input === CORRECT_PASSWORD) {
+    sessionStorage.setItem('auth', 'ok');
+    document.getElementById('pw-overlay').style.display = 'none';
+    document.getElementById('pw-overlay').setAttribute('aria-hidden', 'true');
+  } else {
+    const err = document.getElementById('pw-error');
+    err.style.display = 'block';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+    // 入力欄を揺らすアニメーション
+    const box = document.getElementById('pw-box');
+    box.style.animation = 'none';
+    box.offsetHeight; // reflow
+    box.style.animation = 'shake 0.4s ease';
+  }
+}
+
+// Enterキーでも送信
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('pw-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') checkPassword();
+  });
+});
+
+// セッション中は再入力不要
+(function() {
+  if (sessionStorage.getItem('auth') === 'ok') {
+    document.getElementById('pw-overlay').style.display = 'none';
+  }
+})();
+</script>
+
+<!-- ===== パスワードオーバーレイ ===== -->
+<div id="pw-overlay" role="dialog" aria-modal="true" aria-label="パスワード認証" style="
+  position: fixed; inset: 0; z-index: 9999;
+  background: #1a2a3a;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Sans JP', sans-serif;
+">
+  <div id="pw-box" style="
+    background: #fff;
+    width: 100%; max-width: 400px;
+    margin: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  ">
+    <div style="
+      font-family: 'Shippori Mincho', serif;
+      font-size: 11px; letter-spacing: 0.35em;
+      color: #a07840; margin-bottom: 10px;
+    ">MINSHUKU KIKUNOYA</div>
+    <div style="
+      font-family: 'Shippori Mincho', serif;
+      font-size: 22px; font-weight: 700;
+      color: #1a2a3a; letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    ">民宿 きくのや</div>
+    <div style="
+      width: 40px; height: 2px;
+      background: #a07840;
+      margin: 16px auto 28px;
+    "></div>
+    <p style="font-size: 13px; color: #4a4a50; margin-bottom: 24px; line-height: 1.8;">
+      このページはデモ用のプレビューです。<br>
+      パスワードを入力してください。
+    </p>
+    <input id="pw-input" type="password" placeholder="パスワード" autocomplete="current-password" style="
+      width: 100%; padding: 13px 16px;
+      border: 1px solid #e0ddd8;
+      font-size: 15px; letter-spacing: 0.12em;
+      outline: none; color: #2c2c2f;
+      margin-bottom: 12px;
+      font-family: inherit;
+      background: #f8f7f4;
+    ">
+    <div id="pw-error" style="
+      display: none; color: #c0392b;
+      font-size: 12px; margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    ">パスワードが正しくありません。</div>
+    <button onclick="checkPassword()" style="
+      width: 100%; padding: 14px;
+      background: #1a2a3a; color: #fff;
+      border: none; cursor: pointer;
+      font-size: 14px; letter-spacing: 0.16em;
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 700;
+      transition: background 0.2s;
+    " onmouseover="this.style.background='#a07840'"
+       onmouseout="this.style.background='#1a2a3a'">
+      入　力
+    </button>
+    <p style="margin-top: 20px; font-size: 11px; color: #8c8c92; letter-spacing: 0.08em;">
+      © 民宿きくのや デモサイト
+    </p>
+  </div>
+</div>
+
+<style>
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+</style>
+
+</body>
+</html>
